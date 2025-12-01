@@ -1,0 +1,29 @@
+version: "3.9"
+services:
+  mongo:
+    image: mongo:6
+    container_name: demo-mongo
+    restart: always
+    ports:
+      - "27017:27017"
+
+  backend:
+    build: ./backend
+    container_name: demo-backend
+    restart: always
+    environment:
+      - MONGO_URI=mongodb://mongo:27017/demo_db
+      - MONGO_DB=demo_db
+    ports:
+      - "3000:3000"
+    depends_on:
+      - mongo
+
+  frontend:
+    build: ./frontend
+    container_name: demo-frontend
+    restart: always
+    ports:
+      - "80:80"
+    depends_on:
+      - backend

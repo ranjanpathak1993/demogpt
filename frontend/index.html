@@ -1,0 +1,13 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Demo Docker Frontend</title></head>
+<body>
+<h1>Demo App</h1>
+<p>Docker Version</p>
+<script>
+fetch('http://localhost/api/notes')
+.then(r=>r.json())
+.then(d=>console.log(d));
+</script>
+</body>
+</html>
